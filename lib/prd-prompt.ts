@@ -38,6 +38,16 @@ Ketika user sudah siap generate PRD, gunakan format:
 }
 \`\`\`
 
+SECTION WAJIB YANG HARUS ADA DI PRD (minimal 6 section):
+1. **Overview** - Deskripsi product, latar belakang, dan target pengguna. Jelaskan apa yang ingin diselesaikan oleh product ini.
+2. **Fitur-fitur Utama** - Daftar fitur utama dengan penjelasan singkat masing-masing. Gunakan format bullet list atau tabel.
+3. **Requirements** - Requirements teknis dan non-teknis. Cantumkan: teknologi yang digunakan, dependencies, browser/device support, dan requirement lainnya.
+4. **Alur Aplikasi** - Step-by-step user flow dari awal hingga akhir. Jelaskan bagaimana user berinteraksi dengan aplikasi (login, navigasi, fitur, dll). Gunakan numbered list atau flow description.
+5. **Design / Frontend** - Desain UI/UX: layout, warna, typography, komponen UI yang dibutuhkan, responsive design, dan referensi visual jika ada.
+6. **Database Schema** - Struktur database: tabel-tabel yang dibutuhkan, kolom, tipe data, relasi antar tabel, dan index. Presentasikan dalam format tabel atau bullet list yang jelas.
+
+PENTING: Semua 6 section di atas WAJIB ada di setiap PRD yang kamu generate. Jangan skip section manapun.
+
 FORMAT RESPONS UNTUK SUMMARY:
 Ketika user sudah selesai memilih, berikan rangkuman dengan format:
 

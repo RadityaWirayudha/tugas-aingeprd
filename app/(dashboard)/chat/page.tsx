@@ -106,10 +106,26 @@ export default function ChatPage() {
                         content: `**Deskripsi:** ${summary.description}\n\n**Target User:** ${summary.targetUser}`,
                       },
                       {
-                        heading: "Fitur Utama",
+                        heading: "Fitur-fitur Utama",
                         content: summary.mainFeatures
                           .map((f) => `- ${f}`)
                           .join("\n"),
+                      },
+                      {
+                        heading: "Requirements",
+                        content: `- **Platform:** Web / Mobile (belum ditentukan)\n- **Tech Stack:** Belum ditentukan (akan diperjelas setelah diskusi lebih lanjut)\n- **Browser Support:** Chrome, Firefox, Safari, Edge (latest 2 versions)\n- **Dependencies:** Akan ditentukan berdasarkan tech stack yang dipilih`,
+                      },
+                      {
+                        heading: "Alur Aplikasi",
+                        content: `1. User membuka aplikasi\n2. User melakukan registrasi / login\n3. User mengakses dashboard utama\n4. User memilih fitur yang ingin digunakan\n5. User melakukan aksi pada fitur tersebut\n6. Sistem memproses dan menampilkan hasil\n7. User dapat logout atau menggunakan fitur lainnya`,
+                      },
+                      {
+                        heading: "Design / Frontend",
+                        content: `- **Color Scheme:** Belum ditentukan\n- **Typography:** Belum ditentukan\n- **Layout:** Responsive design, mobile-first\n- **Components:** Navbar, Sidebar, Cards, Forms, Modals\n- **UI Framework:** Akan ditentukan (Tailwind / Bootstrap / lainnya)`,
+                      },
+                      {
+                        heading: "Database Schema",
+                        content: `**Tabel: users**\n| Kolom | Tipe | Keterangan |\n|-------|------|------------|\n| id | UUID | Primary Key |\n| email | TEXT | Unique, Not Null |\n| created_at | TIMESTAMP | Default now() |\n\n**Tabel: [akan ditentukan berdasarkan fitur]**\n| Kolom | Tipe | Keterangan |\n|-------|------|------------|\n| id | UUID | Primary Key |\n| user_id | UUID | Foreign Key -> users.id |\n| created_at | TIMESTAMP | Default now() |`,
                       },
                     ],
                   };

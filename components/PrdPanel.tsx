@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { marked } from "marked";
 
 interface PrdSection {
@@ -12,7 +13,24 @@ interface PrdData {
   sections: PrdSection[];
 }
 
+function buildMarkdown(prd: PrdData): string {
+  let md = `# ${prd.title}\n\n`;
+  for (const s of prd.sections) {
+    md += `## ${s.heading}\n\n${s.content}\n\n`;
+  }
+  return md.trim();
+}
+
 export default function PrdPanel({ prd }: { prd: PrdData | null }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    if (!prd) return;
+    await navigator.clipboard.writeText(buildMarkdown(prd));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   if (!prd) {
     return (
       <div className="h-full flex items-center justify-center text-zinc-600">
@@ -28,7 +46,15 @@ export default function PrdPanel({ prd }: { prd: PrdData | null }) {
   return (
     <div className="h-full overflow-y-auto overflow-x-hidden p-6">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-bold mb-6 text-white">{prd.title}</h1>
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-2xl font-bold text-white">{prd.title}</h1>
+          <button
+            onClick={handleCopy}
+            className="shrink-0 ml-4 px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors cursor-pointer"
+          >
+            {copied ? "✓ Tersalin" : "Copy"}
+          </button>
+        </div>
         <div className="space-y-6">
           {prd.sections.map((section, i) => (
             <div key={i}>
